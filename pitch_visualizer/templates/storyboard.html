@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pitch Visualizer Storyboard</title>
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --ink: #1f2328;
+      --muted: #5c6470;
+      --card: #ffffff;
+      --accent: #0d9488;
+    }
+    body {
+      margin: 0;
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top right, #d5f5f0 0%, var(--bg) 38%);
+      color: var(--ink);
+    }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 16px 48px;
+    }
+    h1 {
+      margin: 8px 0 10px;
+      letter-spacing: 0.4px;
+    }
+    p { color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+      border: 1px solid #e7ebf0;
+    }
+    .card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+    .cap {
+      padding: 12px 12px 14px;
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+    .hint {
+      margin-top: 16px;
+      font-size: 0.9rem;
+    }
+    .tag {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      background: #dff5f2;
+      color: #0f766e;
+      border: 1px solid #bce7e2;
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>The Pitch Visualizer</h1>
+    <p>Input broken into scenes, transformed into visual prompts, then rendered as storyboard panels.</p>
+    <div class="grid">
+      {% for panel in panels %}
+        <article class="card">
+          <img src="{{ panel.image_url }}" alt="Storyboard panel {{ loop.index }}" />
+          <div class="cap">
+            <strong>Scene {{ loop.index }}</strong><br />
+            {{ panel.segment }}
+            <div class="tag">{{ panel.style }}</div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+    <div class="hint">Engineered prompts are available in API/CLI JSON output.</div>
+  </main>
+</body>
+</html>
